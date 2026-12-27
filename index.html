@@ -1,0 +1,271 @@
+<welcome/goodebye>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IKID STORE - Top Up Game</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070d1b;--panel:#101c32;--blue:#20baff;--muted:#9aacc7;--border:#263e60}
+body{font-family:Arial,sans-serif;background:var(--bg);color:white}
+header{position:sticky;top:0;z-index:5;background:#091426;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.logo{font-size:23px;font-weight:900;color:var(--blue)}
+.logo span{color:white}
+nav{display:flex;gap:15px}
+nav a{color:#c8d8ee;text-decoration:none;font-size:13px}
+.container{width:90%;max-width:1050px;margin:auto}
+.hero{text-align:center;padding:65px 5%;background:radial-gradient(ellipse at top,#174b82,#070d1b 70%)}
+.tag{display:inline-block;border:1px solid #237eb5;color:#62e2ff;padding:7px 14px;border-radius:30px;font-size:12px;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.15}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);max-width:550px;margin:16px auto;line-height:1.6}
+.btn{display:inline-block;background:linear-gradient(90deg,#087ac5,#25c5f5);padding:13px 22px;border:0;border-radius:10px;color:white;text-decoration:none;font-weight:bold;cursor:pointer}
+.promo{margin-top:28px;background:linear-gradient(110deg,#102e50,#10203a);border:1px solid #1e70a7;padding:20px;border-radius:15px;text-align:left}
+.promo strong{color:#62e2ff;font-size:18px}
+section{padding:35px 0}
+h2{font-size:22px;margin-bottom:8px}
+.desc{font-size:13px;color:var(--muted);margin-bottom:18px}
+.search,input{width:100%;padding:14px;background:#081326;border:1px solid var(--border);border-radius:10px;color:white;outline:none}
+.search{margin-bottom:15px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.game{background:var(--panel);border:1px solid var(--border);padding:18px 8px;border-radius:13px;text-align:center;cursor:pointer}
+.game.active,.game:hover{border-color:var(--blue);background:#12304c}
+.game .emoji{font-size:30px;margin-bottom:8px}
+.game b{font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px;margin-top:15px}
+label{display:block;color:#d5e3f5;font-size:13px;margin:16px 0 8px}
+.packages,.payments{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.package,.payment{background:#0b172b;border:1px solid var(--border);border-radius:10px;padding:14px;color:white;text-align:left;cursor:pointer}
+.package.active,.payment.active{border-color:var(--blue);background:#12304c}
+.package b{display:block;margin-bottom:5px}
+.package small{color:var(--muted)}
+.summary{margin-top:20px;padding:17px;background:#081326;border-radius:12px;font-size:14px;color:#cbd9ec}
+.summary div{display:flex;justify-content:space-between;gap:10px;margin:9px 0}
+.total{font-size:21px;color:#62e2ff;font-weight:bold}
+.orderbtn{width:100%;margin-top:17px;padding:15px;background:linear-gradient(90deg,#087ac5,#25c5f5);border:0;border-radius:10px;color:white;font-weight:bold;cursor:pointer}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.feature b{display:block;color:var(--blue);margin-bottom:8px}
+.feature p{font-size:12px;color:var(--muted)}
+.faq details{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:10px;margin:9px 0}
+.faq summary{cursor:pointer;font-size:14px}
+.faq p{font-size:13px;color:var(--muted);margin-top:10px}
+footer{margin-top:30px;border-top:1px solid var(--border);padding:30px 5%;text-align:center;color:var(--muted);font-size:12px}
+.note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
+@media(max-width:550px){.games{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}nav{gap:9px}nav a{font-size:11px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">IKID <span>STORE.</span></div>
+ <nav><a href="#home">Home</a><a href="#games">Game</a><a href="#order">Top Up</a></nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="tag">✦ WELCOME TO IKID STORE</div>
+ <h1>TOP UP GAME<br><span>CEPAT & MUDAH</span></h1>
+ <p>Tempat top up game favoritmu. Pilih game, masukkan ID, tentukan nominal, dan buat pesanan.</p>
+ <a href="#order" class="btn">MULAI TOP UP</a>
+ <div class="promo">
+  <strong>🎁 PROMO IKID STORE</strong>
+  <p style="color:#b8cbe4;font-size:13px;margin-top:7px">Nantikan promo dan bonus menarik dari IKID STORE.</p>
+ </div>
+</section>
+
+<main class="container">
+<section id="games">
+ <h2>🎮 Pilih Game</h2>
+ <p class="desc">Pilih salah satu game di bawah ini.</p>
+ <input class="search" id="search" placeholder="Cari game..." oninput="filterGames()">
+ <div class="games" id="gameList">
+  <div class="game active" data-name="Mobile Legends" onclick="selectGame(this)"><div class="emoji">⚔️</div><b>Mobile Legends</b></div>
+  <div class="game" data-name="Free Fire" onclick="selectGame(this)"><div class="emoji">🔥</div><b>Free Fire</b></div>
+  <div class="game" data-name="PUBG Mobile" onclick="selectGame(this)"><div class="emoji">🎯</div><b>PUBG Mobile</b></div>
+  <div class="game" data-name="Genshin Impact" onclick="selectGame(this)"><div class="emoji">✨</div><b>Genshin Impact</b></div>
+  <div class="game" data-name="Roblox" onclick="selectGame(this)"><div class="emoji">🧱</div><b>Roblox</b></div>
+  <div class="game" data-name="Honor of Kings" onclick="selectGame(this)"><div class="emoji">👑</div><b>Honor of Kings</b></div>
+ </div>
+</section>
+
+<section id="order">
+ <h2>🛒 Form Top Up</h2>
+ <p class="desc">Lengkapi informasi pesananmu.</p>
+ <div class="panel">
+  <label>User ID</label>
+  <input id="userId" placeholder="Masukkan User ID">
+  <label>Server ID (jika diperlukan)</label>
+  <input id="serverId" placeholder="Masukkan Server ID">
+  <label>Pilih Nominal</label>
+  <div class="packages">
+   <button class="package" onclick="selectPackage(this,10000,'Paket 1')"><b>💎 Paket 1</b><small>Rp10.000</small></button>
+   <button class="package" onclick="selectPackage(this,25000,'Paket 2')"><b>💎 Paket 2</b><small>Rp25.000</small></button>
+   <button class="package" onclick="selectPackage(this,50000,'Paket 3')"><b>💎 Paket 3</b><small>Rp50.000</small></button>
+   <button class="package" onclick="selectPackage(this,100000,'Paket 4')"><b>💎 Paket 4</b><small>Rp100.000</small></button>
+  </div>
+  <label>Metode Pembayaran</label>
+  <div class="payments">
+   <button class="payment" onclick="selectPayment(this,'QRIS')">📱 QRIS</button>
+   <button class="payment" onclick="selectPayment(this,'Transfer Bank')">🏦 Transfer Bank</button>
+   <button class="payment" onclick="selectPayment(this,'E-Wallet')">💳 E-Wallet</button>
+   <button class="payment" onclick="selectPayment(this,'Pembayaran lain')">➕ Lainnya</button>
+  </div>
+  <div class="summary">
+   <div><span>Game</span><b id="gameText">Mobile Legends</b></div>
+   <div><span>User ID</span><b id="idText">-</b></div>
+   <div><span>Nominal</span><b id="packageText">Belum dipilih</b></div>
+   <div><span>Pembayaran</span><b id="paymentText">Belum dipilih</b></div>
+   <div><span>Total</span><b class="total" id="total">Rp0</b></div>
+  </div>
+  <button class="orderbtn" onclick="makeOrder()">BUAT PESANAN</button>
+  <p class="note">Demo tampilan: pembayaran belum diproses dan item game belum dikirim otomatis. Harga serta paket di atas adalah contoh dan perlu disesuaikan dengan katalog resmi.</p>
+ </div>
+</section>
+
+<section>
+ <h2>⭐ Keunggulan IKID STORE</h2>
+ <p class="desc">Pengalaman belanja digital yang sederhana.</p>
+ <div class="features">
+  <div class="feature"><b>⚡ Praktis</b><p>Form pemesanan sederhana.</p></div>
+  <div class="feature"><b>🔐 Keamanan</b><p>Jangan pernah berikan password game.</p></div>
+  <div class="feature"><b>🎁 Promo</b><p>Informasi promo dapat diperbarui admin.</p></div>
+ </div>
+</section>
+
+<section class="faq">
+ <h2>❓ Pertanyaan Umum</h2>
+ <details><summary>Bagaimana cara top up?</summary><p>Pilih game, masukkan User ID, pilih nominal dan metode pembayaran, lalu buat pesanan.</p></details>
+ <details><summary>Apakah perlu memberikan password?</summary><p>Tidak. Jangan pernah memberikan password akun game kepada siapa pun.</p></details>
+ <details><summary>Apakah pembayaran sudah otomatis?</summary><p>Belum. Website ini masih berupa tampilan demo. Sistem pembayaran harus dihubungkan ke penyedia pembayaran dan server.</p></details>
+ <details><summary>Apakah bonus sudah aktif?</summary><p>Belum. Bonus harus diatur melalui sistem server setelah pembayaran berhasil diverifikasi.</p></details>
+</section>
+</main>
+
+<footer>
+ <div class="logo">IKID STORE.</div>
+ <p>Top Up Game & Digital Store</p>
+ <p style="margin-top:10px">© 2026 IKID STORE. All Rights Reserved.</p>
+</footer>
+
+<script>
+let selectedGame="Mobile Legends";
+let selectedPrice=0;
+let selectedPackage="";
+let selectedPayment="";
+
+function rupiah(n){
+ return "Rp"+n.toLocaleString("id-ID");
+}
+function selectGame(el){
+ document.querySelectorAll(".game").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ selectedGame=el.dataset.name;
+ document.getElementById("gameText").textContent=selectedGame;
+}
+function filterGames(){
+ let q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".game").forEach(el=>{
+  el.style.display=el.dataset.name.toLowerCase().includes(q)?"block":"none";
+ });
+}
+function selectPackage(el,price,name){
+ document.querySelectorAll(".package").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ selectedPrice=price;
+ selectedPackage=name;
+ document.getElementById("packageText").textContent=name;
+ document.getElementById("total").textContent=rupiah(price);
+}
+function selectPayment(el,name){
+ document.querySelectorAll(".payment").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ selectedPayment=name;
+ document.getElementById("paymentText").textContent=name;
+}
+document.getElementById("userId").addEventListener("input",e=>{
+ document.getElementById("idText").textContent=e.target.value||"-";
+});
+function makeOrder(){
+ let id=document.getElementById("userId").value.trim();
+ let server=document.getElementById("serverId").value.trim();
+ if(!id){alert("Masukkan User ID terlebih dahulu.");return;}
+ if(!selectedPrice){alert("Pilih nominal top up terlebih dahulu.");return;}
+ if(!selectedPayment){alert("Pilih metode pembayaran terlebih dahulu.");return;}
+ let message="PESANAN IKID STORE\n"+
+ "Game: "+selectedGame+"\n"+
+ "User ID: "+id+"\n"+
+ "Server ID: "+(server||"-")+"\n"+
+ "Paket: "+selectedPackage+"\n"+
+ "Pembayaran: "+selectedPayment+"\n"+
+ "Total: "+rupiah(selectedPrice)+"\n\n"+
+ "Ini hanya ringkasan demo. Belum ada pembayaran yang dilakukan.";
+ alert(message);
+}
+</script>
+</body>
+</html>
+<function makeOrder(){
+ let id=document.getElementById("userId").value.trim();
+ let server=document.getElementById("serverId").value.trim();
+
+< if(!id){
+   alert("Masukkan User ID terlebih dahulu.");
+   return;
+ }<
+
+ if(!selectedPrice){
+   alert("Pilih nominal top up terlebih dahulu.");
+   return;
+ }<
+
+ if(!selectedPayment){
+   alert("Pilih metode pembayaran terlebih dahulu.");
+   return;
+ }
+
+< const nomorWA="6289665382553";
+
+< const pesan=
+ "🎮 *PESANAN IKID STORE*%0A"+
+ "━━━━━━━━━━━━━━%0A"+
+<."Game: "+selectedGame+"%0A"+
+ "User ID: "+id+"%0A"+
+ "Server ID: "+(server||"-")+"%0A"+
+ "Paket: "+selectedPackage+"%0A"+
+ "Pembayaran: "+selectedPayment+"%0A"+
+ "Total: "+rupiah(selectedPrice)+"%0A"+
+ "━━━━━━━━━━━━━━%0A"+
+"Mohon konfirmasi pesanan saya.";>
+
+ <const url="https://wa.me/"+nomorWA+
+ "?text="+encodeURIComponent(
+ pesan.replaceAll("%0A","\n")
+ );
+
+< window.open(url,"_blank");
+}
+function makeOrder(){
+ let id=document.getElementById("userId").value.trim();
+ let server=document.getElementById("serverId").value.trim();
+
+ i<f(!id){
+   alert("Masukkan User ID terlebih dahulu.");
+   return;
+ }
+
+ <if(!selectedPrice){
+   alert("Pilih nominal top up terlebih dahulu.");
+   return;
+ }
+
+ <if(!selectedPayment){
+   alert("Pilih metode pembayaran terlebih dahulu.");
+   return;
+ }
+
+< const nomorWA="6289665382553";
+
+ <const pesan=
+ "🎮 *PESANAN IKID STORE*%0A"+
+
